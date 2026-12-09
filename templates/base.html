@@ -36,7 +36,7 @@
             <a href="{% url 'category' 'accessories' %}">ACCESSORIES</a>
         </div>
 
-        <!-- Search -->
+        
         <div class="search-box">
             <span>⌕</span>
 
@@ -49,26 +49,23 @@
 </form>
         </div>
 
-        <!-- Right Navbar -->
+        
         <div class="right-nav">
 
             {% if user.is_authenticated %}
 
-                <!-- Seller Dashboard -->
                 {% if user.role == 'seller' %}
                     <a href="{% url 'seller_dashboard' %}">
                         <div class="icon">♙</div>
                         <span>Seller Dashboard</span>
                     </a>
 
-                <!-- User Dashboard -->
                 {% elif user.role == 'user' %}
                     <a href="{% url 'user_dashboard' %}">
                         <div class="icon">♙</div>
                         <span>User Dashboard</span>
                     </a>
 
-                <!-- Admin Dashboard -->
                 {% elif user.role == 'admin' %}
                     <a href="{% url 'admin_dashboard' %}">
                         <div class="icon">♙</div>
@@ -76,7 +73,6 @@
                     </a>
                 {% endif %}
 
-                <!-- Logout -->
                 <a href="{% url 'logout' %}">
                     <div class="icon">♙</div>
                     <span>Logout</span>
@@ -84,7 +80,6 @@
 
             {% else %}
 
-                <!-- Login -->
                 <a href="{% url 'login' %}">
                     <div class="icon">♙</div>
                     <span>Login</span>
@@ -92,13 +87,12 @@
 
             {% endif %}
 
-            <!-- Wishlist -->
             <a href="{% url 'allwishlist' %}">
                 <div class="icon">♡</div>
                 <div>Wishlist</div>
             </a>
 
-            <!-- Shopping Bag -->
+
             <a href="{% url 'cart' %}">
                 <div class="icon">🛒</div>
                 <span>Bag</span>
@@ -108,7 +102,6 @@
 
     </div>
 
-    <!-- Page Content -->
     {% block content %}
     {% endblock %}
 
