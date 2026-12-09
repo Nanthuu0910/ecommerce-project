@@ -1,2 +1,132 @@
-welcome {{request.user.username}}
-<h4>Wait for Admin approval !!</h4>
+
+{% extends 'base.html' %}
+
+{% block title %}
+Account Approval
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .approval-page {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+        background: #FBF7F0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .approval-box {
+        background: #FFFFFF;
+        padding: 45px 35px;
+        border-radius: 16px;
+        text-align: center;
+        max-width: 480px;
+        width: 100%;
+        border: 1px solid #E7D7B5;
+        border-top: 5px solid #B08D57;
+        box-shadow: 0 8px 25px rgba(58, 41, 34, 0.10);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .approval-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(58, 41, 34, 0.15);
+    }
+
+    .approval-icon {
+        width: 85px;
+        height: 85px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 22px;
+        background: #F8F0E3;
+        border-radius: 50%;
+        font-size: 42px;
+    }
+
+    .approval-box h2 {
+        color: #3A2922;
+        margin-bottom: 18px;
+        font-size: 26px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .approval-box h4 {
+        color: #8B6B43;
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0 0 14px;
+    }
+
+    .approval-box p {
+        color: #75685E;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .approval-status {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 9px 18px;
+        border-radius: 25px;
+        background: #F8F0E3;
+        color: #795A32;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid #E7D7B5;
+    }
+
+    @media (max-width: 500px) {
+        .approval-page {
+            padding: 20px 12px;
+        }
+
+        .approval-box {
+            padding: 35px 22px;
+        }
+
+        .approval-box h2 {
+            font-size: 23px;
+        }
+
+        .approval-box h4 {
+            font-size: 17px;
+        }
+
+        .approval-box p {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="approval-page">
+
+    <div class="approval-box">
+
+        <div class="approval-icon">⏳</div>
+
+        <h2>Welcome, {{ request.user.username }}!</h2>
+
+        <h4>Waiting for Admin Approval</h4>
+
+        <p>
+            Your account is currently awaiting approval from our admin team.
+            You will be able to continue using your seller account once it
+            has been approved. Thank you for your patience!
+        </p>
+
+        <div class="approval-status">
+            ⏳ Approval Pending
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

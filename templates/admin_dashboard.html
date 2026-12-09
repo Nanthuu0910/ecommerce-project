@@ -1,27 +1,175 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    welcome {{request.user.username}}
-{% for app in applications %}
+{% extends 'base.html' %}
 
-    <p>Name: {{ app.name }}</p>
-    <p>Email: {{ app.email }}</p>
-    <p>Shop: {{ app.shop_name }}</p>
-    <p>Phone: {{ app.phone }}</p>
-    <p>Address: {{ app.address }}</p>
-    <p>Status: {{ app.status }}</p>
+{% block content %}
 
-    <a href="{% url 'admin_accept' app.id %}">Approve</a>
+<style>
+    .container {
+        max-width: 1000px;
+        margin: 35px auto;
+        padding: 0 20px;
+        font-family: Arial, sans-serif;
+        color: #33251D;
+    }
 
-{% empty %}
+    .header {
+        background: #33251D;
+        color: white;
+        padding: 25px 30px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
 
-    <p>No pending applications.</p>
+    .header h2 {
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
 
-{% endfor %}
-</body>
-</html>
+    .header p {
+        color: #E8DCCB;
+        font-size: 15px;
+    }
+
+    .applications {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+    }
+
+    .application-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(51, 37, 29, 0.08);
+        border: 1px solid #E8DED2;
+        transition: 0.2s;
+    }
+
+    .application-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(51, 37, 29, 0.12);
+    }
+
+    .application-card h3 {
+        font-size: 21px;
+        margin-bottom: 20px;
+        color: #6D4C35;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #EEE5DB;
+    }
+
+    .application-card p {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+        color: #55483F;
+        overflow-wrap: anywhere;
+    }
+
+    .application-card strong {
+        color: #33251D;
+    }
+
+    .status {
+        display: inline-block;
+        background: #FFF0CC;
+        color: #8A5B00;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: capitalize;
+    }
+
+    .approve-btn {
+        display: inline-block;
+        margin-top: 15px;
+        background: #6D8B55;
+        color: white;
+        text-decoration: none;
+        padding: 11px 22px;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .approve-btn:hover {
+        background: #526D3F;
+    }
+
+    .empty-message {
+        background: white;
+        padding: 35px 20px;
+        text-align: center;
+        border-radius: 12px;
+        color: #777;
+        border: 1px solid #E8DED2;
+        grid-column: 1 / -1;
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            margin: 20px auto;
+            padding: 0 12px;
+        }
+
+        .header {
+            padding: 20px;
+        }
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+        .application-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Welcome, {{ request.user.username }}!</h2>
+        <p>Manage and review shop registration applications.</p>
+    </div>
+
+    <div class="applications">
+
+        {% for app in applications %}
+
+            <div class="application-card">
+
+                <h3>{{ app.shop_name }}</h3>
+
+                <p><strong>Name:</strong> {{ app.name }}</p>
+                <p><strong>Email:</strong> {{ app.email }}</p>
+                <p><strong>Shop:</strong> {{ app.shop_name }}</p>
+                <p><strong>Phone:</strong> {{ app.phone }}</p>
+                <p><strong>Address:</strong> {{ app.address }}</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status">{{ app.status }}</span>
+                </p>
+
+                <a href="{% url 'admin_accept' app.id %}" class="approve-btn">
+                    Approve Application
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-message">
+                <h3>No applications found</h3>
+                <p>There are no applications to review right now.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

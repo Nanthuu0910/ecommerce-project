@@ -7,11 +7,42 @@
 
 <div class="product-detail">
 
-    <div class="product-image">
-        {% if product.image %}
-            <img src="{{ product.image.url }}"
-                 alt="{{ product.name }}">
-        {% endif %}
+    <div class="product-gallery">
+
+        <div class="product-image">
+
+            {% if product.image %}
+                <img id="mainProductImage"
+                     src="{{ product.image.url }}"
+                     alt="{{ product.name }}">
+
+            {% else %}
+                {% for item in product.images.all %}
+                    {% if forloop.first %}
+                        {% if item.image %}
+                            <img id="mainProductImage" src="{{ item.image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
+        </div>
+
+      
+        <div class="thumbnail-list">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="thumbnail active" onclick="changeImage(this)">
+            {% endif %}
+
+            {% for item in product.images.all %}
+                {% if item.image %}
+                    <img src="{{ item.image.url }}"  alt="{{ product.name }}"  class="thumbnail" onclick="changeImage(this)">
+                {% endif %}
+            {% endfor %}
+
+        </div>
+
     </div>
 
     <div class="product-info">
@@ -25,35 +56,60 @@
         <p class="description">
             {{ product.description }}
         </p>
-         
+
         <h2 class="price">₹{{ product.price }}</h2>
+
         {% if product.wishlist_set.all %}
-          <a href="{% url 'wishlist' product.id %}">text</a>
-
+            <a href="{% url 'wishlist' product.id %}"> ❤️</a>
         {% else %}
+            <a href="{% url 'wishlist' product.id %}">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     fill="currentColor"
+                     viewBox="0 0 24 24"
+                     aria-label="Add to wishlist">
+                    <path d="m12.75 20.66 6.184-7.098c2.677-2.884 2.559-6.506.754-8.705-.898-1.095-2.206-1.816-3.72-1.855-1.293-.034-2.652.43-3.963 1.442-1.315-1.012-2.678-1.476-3.973-1.442-1.515.04-2.825.76-3.724 1.855-1.806 2.201-1.915 5.823.772 8.706l6.183 7.097c.19.216.46.34.743.34a.985.985 0 0 0 .743-.34Z"/>
+                </svg>
+            </a>
+        {% endif %}
 
-        <a href="{% url 'wishlist' product.id %}"><svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-  <path d="m12.75 20.66 6.184-7.098c2.677-2.884 2.559-6.506.754-8.705-.898-1.095-2.206-1.816-3.72-1.855-1.293-.034-2.652.43-3.963 1.442-1.315-1.012-2.678-1.476-3.973-1.442-1.515.04-2.825.76-3.724 1.855-1.806 2.201-1.915 5.823.772 8.706l6.183 7.097c.19.216.46.34.743.34a.985.985 0 0 0 .743-.34Z"/>
-</svg></a>
-{% endif %}
-       <div class="button-group">
+        <div class="button-group">
 
-    <form method="post" action="{% url 'add_to_cart' product.id %}">
-        {% csrf_token %}
-        <button type="submit" class="cart-btn">
-            Add to Cart
-        </button>
-    </form>
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="cart-btn">
+                    Add to Cart
+                </button>
+            </form>
 
-    <button type="button" class="back-btn" onclick="history.back()">
-        ← Back to Products
-    </button>
+            <button type="button"
+                    class="back-btn"
+                    onclick="history.back()">
+                ← Back to Products
+            </button>
 
-</div>
+        </div>
 
     </div>
 
 </div>
+
+<script>
+function changeImage(element) {
+    var mainImage = document.getElementById("mainProductImage");
+
+    if (mainImage) {
+        mainImage.src = element.src;
+    }
+
+    document.querySelectorAll(".thumbnail").forEach(function(img) {
+        img.classList.remove("active");
+    });
+
+    element.classList.add("active");
+}
+</script>
 
 <style>
 
@@ -61,7 +117,7 @@
     display: flex;
     align-items: center;
     gap: 45px;
-    max-width: 910px;
+    max-width: 1050px;
     margin: 45px auto;
     padding: 35px;
     background-color: #FFFFFF;
@@ -70,22 +126,57 @@
     box-shadow: 0 5px 20px rgba(23, 17, 14, 0.08);
 }
 
-.product-image {
+/* IMAGE GALLERY */
+.product-gallery {
     width: 48%;
     min-width: 0;
+}
+
+.product-image {
+    width: 100%;
+    height: 500px;
+    box-sizing: border-box;
     background-color: #FBF7F0;
     border-radius: 10px;
     padding: 20px;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .product-image img {
     width: 100%;
-    height: 400px;
+    height: 100%;
     object-fit: contain;
     display: block;
 }
 
+/* THUMBNAILS */
+.thumbnail-list {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.thumbnail {
+    width: 75px;
+    height: 85px;
+    object-fit: cover;
+    border: 2px solid #E7D7B5;
+    border-radius: 7px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.thumbnail.active,
+.thumbnail:hover {
+    border-color: #3A2922;
+}
+
+/* PRODUCT INFORMATION */
 .product-info {
     flex: 1;
     min-width: 0;
@@ -114,14 +205,12 @@
     margin-bottom: 22px;
 }
 
-
 .product-info .description {
     color: #776B62;
     font-size: 16px;
     line-height: 1.8;
     margin-bottom: 20px;
 }
-
 
 .product-info .price {
     color: #3A2922;
@@ -130,46 +219,11 @@
     margin: 20px 0 28px;
 }
 
-
-.product-info button {
-    padding: 12px 22px;
-    background-color: #3A2922;
-    color: #FFFFFF;
-    border: 1px solid #3A2922;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s ease;
+.product-info a {
+    color: #1673FF;
 }
 
-.product-info button:hover {
-    background-color: #17110E;
-    border-color: #B08D57;
-    color: #FFFFFF;
-}
-
-
-@media (max-width: 768px) {
-    .product-detail {
-        gap: 25px;
-        margin: 25px 4%;
-        padding: 22px;
-    }
-
-    .product-image img {
-        height: 300px;
-    }
-
-    .product-info h1 {
-        font-size: 25px;
-    }
-
-    .product-info .price {
-        font-size: 24px;
-    }
-}
-
+/* BUTTONS */
 .button-group {
     display: flex;
     align-items: center;
@@ -199,19 +253,8 @@
     border-color: #B08D57;
 }
 
-
-@media (max-width: 600px) {
-    .button-group {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .button-group form,
-    .button-group button {
-        width: 100%;
-    }
-}
-@media (max-width: 600px) {
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
     .product-detail {
         flex-direction: column;
         align-items: stretch;
@@ -220,12 +263,37 @@
         padding: 18px;
     }
 
-    .product-image {
+    .product-gallery {
         width: 100%;
+    }
+
+    .product-image {
+        height: 350px;
         padding: 12px;
     }
 
-    .product-image img {
+    .product-info h1 {
+        font-size: 25px;
+    }
+
+    .product-info .price {
+        font-size: 24px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button-group form,
+    .button-group button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 600px) {
+    .product-image {
         height: 260px;
     }
 
@@ -240,11 +308,8 @@
     .product-info .price {
         font-size: 25px;
     }
-
-    .product-info button {
-        width: 100%;
-    }
 }
+
 </style>
 
 {% endblock %}

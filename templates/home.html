@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -29,6 +30,10 @@
     border-radius: 12px;
     padding: 12px;
     text-align: center;
+}
+.product-link {
+    text-decoration: none;
+    color: inherit;
 }
 
 .p-image img {
@@ -70,7 +75,7 @@
     <div class="navbar">
         <div class="logo">
             <a href="{% url 'home' %}">
-                <span>PROJECT</span>
+                <span>ANNA Atelier</span>
             </a>
         </div>
 
@@ -93,16 +98,24 @@
             </a>
 
         </div>
-          <div class="search-box">
-            <span>⌕</span>
-            <form action="{% url 'search' %}">
-                <input type="text"  name='search' placeholder="Search products" >
-            </form>
-        </div>
+          
+<div class="search-box">
+    <span>⌕</span>
+
+    <form action="{% url 'search' %}" method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products"
+            value="{{ search_query|default:'' }}"
+        >
+    </form>
+</div>
+
         <div class="right-nav">
             {% if user.is_authenticated %}
             <a href="{% url 'logout' %}">
-                <div class="icon">logout</div>
+                <div class="icon">♙</div>
                 <span>Logout</span>
             </a>
             {% else %}
@@ -111,10 +124,7 @@
                 <span>Login</span>
             </a>
             {% endif %}
-            <!-- <a href="{% url 'login' %}">
-               <div class="icon">♙</div>
-                <span>Login</span>
-            </a> -->
+
             <a href="{% url 'allwishlist' %}">
                 <div class="icon">♡</div>
                 <div>Wishlist</div>
@@ -128,64 +138,55 @@
         </div>
 
     </div>
+
     <div class="image-container">
 
-    <!-- {% for p in product %}
+        {% for p in page_object %}
 
-        <div class="product-card">
-            <a href="{% url 'product_detail' p.id %}">
-                
-            </a>
+            <div class="product-card">
 
-            {% if p.image %}
-                <div class="p-image">
-                    <img src="{{ p.image.url }}" alt="{{ p.name }}">
-                </div>
-            {% endif %}
+                <a href="{% url 'product_detail' p.id %}"
+                   class="product-link">
 
-            <div class="p-text">
-                <h4>{{ p.name }}</h4>
-                <p>₹{{ p.price }}</p>
+                    {% if p.image %}
+                        <div class="p-image">
+                            <img src="{{ p.image.url }}" alt="{{ p.name }}">
+                        </div>
+                    {% endif %}
+
+                    <div class="p-text">
+                        <h4>{{ p.name }}</h4>
+                        <p>₹{{ p.price }}</p>
+                    </div>
+
+                </a>
+
             </div>
 
-        </div>
+        {% empty %}
+            <p>No products available.</p>
+        {% endfor %}
 
-    {% empty %}
-        <p>No products available.</p>
-    {% endfor %} -->
+    </div>
 
+    <!-- Pagination -->
+    <div class="pagination d-flex justify-content-center align-items-center gap-3 my-4">
 
-    {% for p in product %}
+        {% if page_object.has_previous %}
+            <a class="btn btn-dark"
+               href="?page={{ page_object.previous_page_number }}">Previous</a>
+        {% endif %}
 
-        <div class="product-card">
+        <span>
+            Page {{ page_object.number }} of {{ page_object.paginator.num_pages }}
+        </span>
 
-            <a href="{% url 'product_detail' p.id %}"
-               class="product-link">
+        {% if page_object.has_next %}
+            <a class="btn btn-dark"
+               href="?page={{ page_object.next_page_number }}">Next</a>
+        {% endif %}
 
-                {% if p.image %}
-                    <div class="p-image">
-                        <img src="{{ p.image.url }}" alt="{{ p.name }}">
-                    </div>
-                {% endif %}
+    </div>
 
-                <div class="p-text">
-                    <h4>{{ p.name }}</h4>
-                    <p>₹{{ p.price }}</p>
-                </div>
-
-            </a>
-
-        </div>
-
-    {% empty %}
-        <p>No products available.</p>
-    {% endfor %}
-
-
-
-
-</div>
-    
 </body>
-
 </html>

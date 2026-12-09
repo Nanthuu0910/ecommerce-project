@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Update Product{% endblock %}
@@ -78,7 +79,6 @@
 </style>
 
 <div class="cart-container">
-
     <div class="info">
 
         <h2>UPDATE PRODUCT</h2>
@@ -87,20 +87,25 @@
             {% csrf_token %}
 
             <label>NAME</label>
-            <input type="text" name="name" >
+            <input type="text" name="name" value="{{ product.name }}" required>
+            <label>BRAND</label>
+            <input type="text" name="brand" value="{{ product.brand }}" required>
 
             <label>PRICE</label>
-            <input type="number" name="price" >
+            <input type="number" name="price" step="0.01"
+                   value="{{ product.price }}" required>
 
-            <label>IMAGE</label>
+            <label>MAIN IMAGE</label>
             <input type="file" name="image" accept="image/*">
+
+            <label>ADD MORE IMAGES</label>
+            <input type="file" name="images" accept="image/*" multiple>
 
             <button type="submit">Update Product</button>
 
         </form>
 
     </div>
-
 </div>
 
 {% endblock %}

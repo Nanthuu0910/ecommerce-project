@@ -8,26 +8,74 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 import datetime
 
-
 def home(request):
-    product=Product.objects.order_by('?')[:9]
-    return render(request,'home.html',{'product':product})
+    product_list = Product.objects.order_by('?')
+    paginator = Paginator(product_list, 12)
+    page_object = paginator.get_page(request.GET.get('page'))
+
+    return render(request, 'home.html', {'page_object': page_object})
+
+def search(request):
+    query = request.GET.get('search', '')
+    products = Product.objects.filter(name__icontains=query)
+    return render(request, 'products.html', {'products': products})
+
+# def search(request):
+#     query = request.GET.get('search', '').strip().lower()
+
+#     product_list = Product.objects.all()
+#     matched_products = []
+
+#     if query:
+#         for product in product_list:
+#             name = product.name.lower()
+
+#             # Exact or partial match
+#             if query in name:
+#                 matched_products.append(product)
+#                 continue
+
+#             # Match spelling mistakes
+#             words = name.split()
+
+#             for word in words:
+#                 similarity = SequenceMatcher(
+#                     None, query, word
+#                 ).ratio()
+
+#                 if similarity >= 0.65:
+#                     matched_products.append(product)
+#                     break
+
+#     paginator = Paginator(matched_products, 12)
+#     page_object = paginator.get_page(request.GET.get('page'))
+
+#     return render(request, 'products.html', {
+#         'page_object': page_object,
+#         'search_query': query,
+#     })
+
+# def home(request):
+#     product=Product.objects.order_by('?')[:9]
+#     return render(request,'home.html',{'product':product})
 
 def register(request):
-    if request.method=='POST':
-        username=request.POST['username']
-        email=request.POST['email']
-        password=request.POST['password']
-        confirm_password=request.POST['confirm_password']
-        # role=request.POST['role']
-        print(username,email,password,confirm_password)
+    if request.method == 'POST':
+        username = request.POST['username']
+        email = request.POST['email']
+        password = request.POST['password']
+        confirm_password = request.POST['confirm_password']
         if password != confirm_password:
-            messages.error(request,'Password does not match')
-            return redirect(register)
-        user = CustomUser.objects.create_user(username=username,email=email,password=password,role='user')
-        return redirect("login")
+            messages.error(request, 'Password does not match')
+            return redirect('register')
+        if CustomUser.objects.filter(username=username).exists():
+            messages.error(request, 'Username already exists. Please choose another username.')
+            return redirect('register')
+        user = CustomUser.objects.create_user( username=username, email=email, password=password, role='user')
+        messages.success(request, 'Registration successful!')
+        return redirect('login')
+    return render(request, 'register.html')
 
-    return render(request,"register.html")
 
 
 def user_login(request):
@@ -121,26 +169,48 @@ def admin_accept(request,id):
 
 def products(request):
     product_list=Product.objects.all()
-    paginator=Paginator(product_list,5)
+    paginator=Paginator(product_list,8)
     pageno=request.GET.get('page')
     page_object=paginator.get_page(pageno)
     return render(request,'products.html',{'page_object':page_object})
 
 
-def update_product(request,id):
-    product=Product.objects.get(id=id)
-    if request.method=='POST':
-        product.name=request.POST['name']
-        product.price=request.POST['price']
-        # description=request.POST['description']
-        # if product.image:
-        #     product.image.delete()
-        if request.FILES.get('image'):
-            product.image=request.FILES['image']
-        product.save()
-        return redirect('seller_dashboard')
-    return render(request,'update_product.html',{'product':product})
+# def update_product(request,id):
+#     product=Product.objects.get(id=id)
+#     if request.method=='POST':
+#         product.name=request.POST['name']
+#         product.price=request.POST['price']
+#         # description=request.POST['description']
+#         # if product.image:
+#         #     product.image.delete()
+#         if request.FILES.get('image'):
+#             product.image=request.FILES['image']
+#         product.save()
+#         return redirect('seller_dashboard')
+#     return render(request,'update_product.html',{'product':product})
 
+def update_product(request, id):
+    product = Product.objects.get(id=id)
+
+    if request.method == 'POST':
+        product.name = request.POST.get('name')
+        product.brand = request.POST.get('brand')
+
+        price = request.POST.get('price')
+        if price:
+            product.price = price
+
+        if request.FILES.get('image'):
+            product.image = request.FILES['image']
+
+        product.save()
+
+        images = request.FILES.getlist('images')
+        for img in images:
+            ProductImage.objects.create( product=product, image=img)
+
+        return redirect('seller_dashboard')
+    return render(  request, 'update_product.html',{'product': product})
 
 def delete_product(request,id):
      product=Product.objects.filter(id=id)
@@ -222,22 +292,55 @@ def add_product(request):
             selected_category = request.POST.get("main_category", "")
 
             if selected_category:
-                subcategories = Category.objects.filter(parent_id=selected_category)
+                subcategories = Category.objects.filter(
+                    parent_id=selected_category
+                )
 
         elif action == "add_product":
             name = request.POST.get("name")
+            brand = request.POST.get("brand")
             subcategory_id = request.POST.get("subcategory")
             description = request.POST.get("description")
             price = request.POST.get("price")
-            image = request.FILES.get("image")
 
-            category_obj = Category.objects.filter(id=subcategory_id,parent__isnull=False).first()
+            images = request.FILES.getlist("images")
 
-            if category_obj:
-                Product.objects.create(seller=request.user,category=category_obj,name=name,description=description,price=price, image=image)
+            category_obj = Category.objects.filter(
+                id=subcategory_id,
+                parent__isnull=False
+            ).first()
+
+            if category_obj and name and description and price:
+                # Save the product
+                product = Product.objects.create(
+                    seller=request.user,
+                    category=category_obj,
+                    name=name,
+                    brand=brand,
+                    description=description,
+                    price=price,
+                    image=images[0] if images else None
+                )
+
+                # Save remaining images
+                for img in images[1:]:
+                    ProductImage.objects.create(
+                        product=product,
+                        image=img
+                    )
+
                 return redirect("seller_dashboard")
 
-    return render(request, "add_product.html", {"categories": categories,"subcategories": subcategories, "selected_category": selected_category})
+    return render(
+        request,
+        "add_product.html",
+        {
+            "categories": categories,
+            "subcategories": subcategories,
+            "selected_category": selected_category
+        }
+    )
+
 
 
 def category(request,category):
@@ -274,10 +377,10 @@ def search(request):
 
 @login_required
 def wishlist(request,id):
-    print('llll')
+    
   
     product=Product.objects.filter(id=id)
-    print('hhh')
+
     if not product.exists():
         return redirect('product_detail',product_id=id)
 

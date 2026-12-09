@@ -12,54 +12,137 @@
           rel="stylesheet">
 
     <style>
-       *{
-        padding:0px;
-        margin:0px;
-       }
-       body {
-    font-family: Arial, sans-serif;
-    background: #FBF7F0;
-    color: #17110E;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    padding: 20px;
-}
-       .product-form{
-        padding:30px;
-        margin:30px auto;
-        margin-bottom: 20px;
-        width:400px;
-        border-radius: 20px;
-        box-shadow:0 4px 8px rgba(0,0,0,0.5);
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #FBF7F0;
+            color: #17110E;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
 
-       }
-       .form-label{
-        font-size: 15px;
-        display:block;
-        margin-bottom: 8px;
-        color:#3A2922;
-        font-weight:bold;
-       }
-       .btn {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #3A2922;
-    border-radius: 6px;
-    background: #3A2922;
-    color: #FFFFFF;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
+        .product-form {
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            margin: auto;
+            background: #FFFFFF;
+            border: 1px solid #E9DFD2;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(58, 41, 34, 0.12);
+        }
 
-.btn:hover {
-    background: #17110E; 
-    border-color: #B08D57;
-}
+        .product-form h2 {
+            text-align: center;
+            color: #3A2922;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .product-form hr {
+            border: none;
+            border-top: 1px solid #E5D8C8;
+            margin: 25px 0;
+        }
+
+        .form-label {
+            display: block;
+            margin-top: 17px;
+            margin-bottom: 8px;
+            color: #3A2922;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-control,
+        .form-select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #D8CBBE;
+            border-radius: 7px;
+            background-color: #FFFEFC;
+            color: #2C211C;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #B08D57;
+            box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.15);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input[type="file"].form-control {
+            padding: 9px;
+            background-color: #FBF7F0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 15px;
+            margin-top: 20px;
+            border: 1px solid #3A2922;
+            border-radius: 7px;
+            background: #3A2922;
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #B08D57;
+            border-color: #B08D57;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .message {
+            padding: 11px 13px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #F5EFE5;
+            color: #3A2922;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .text-danger {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 18px 12px;
+                align-items: flex-start;
+            }
+
+            .product-form {
+                padding: 25px 20px;
+                border-radius: 12px;
+            }
+
+            .product-form h2 {
+                font-size: 24px;
+            }
+        }
     </style>
 </head>
 
@@ -71,10 +154,9 @@
 
     {% if messages %}
         {% for message in messages %}
-            <p>{{ message }}</p>
+            <p class="message">{{ message }}</p>
         {% endfor %}
     {% endif %}
-
 
     <form method="POST">
         {% csrf_token %}
@@ -94,7 +176,7 @@
             {% endfor %}
         </select>
 
-        <button type="submit" name="action" value="show_subcategories" class="btn ">
+        <button type="submit" name="action" value="show_subcategories" class="btn">
             Show Subcategories
         </button>
     </form>
@@ -121,23 +203,30 @@
                     </option>
                 {% endfor %}
             </select>
+            
+           
+           <label>Product Name</label>
+           <input type="text" name="name" placeholder="Enter product name" required>
 
-            <label class="form-label">Product Name</label>
-            <input type="text" name="name" class="form-control" required>
+   
+            <label class="form-label">Brand</label>
+            <input type="text" name="brand" class="form-control" required>
 
             <label class="form-label">Description</label>
             <textarea name="description" class="form-control" rows="4" required></textarea>
 
-            <label class="form-label">Price</label>
-            <input type="number" name="price" class="form-control" required>
+            <label class="form-label">Price (₹)</label>
+            <input type="number" name="price" class="form-control" min="0" step="0.01" required>
 
-            <label class="form-label">Product Image</label>
-            <input type="file" name="image" class="form-control" accept="image/*" required>
- 
-            <button type="submit"
-                    name="action"
-    value="add_product" class="btn ">Add Product</button>
-        </form> 
+            
+            <label class="form-label">Product Images (up to 4)</label>
+            <input type="file"  name="images" class="form-control"   accept="image/*"  multiple required>
+            
+
+            <button type="submit" name="action" value="add_product" class="btn">
+                Add Product
+            </button>
+        </form>
 
     {% elif selected_category %}
         <p class="text-danger mt-3">

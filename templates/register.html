@@ -1,37 +1,188 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>register</title>
-    <link rel="stylesheet" href="{% static 'register.css' %}">
-</head>
-<body>
-    <form method="post">
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .register-page {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 20px;
+        background: #FBF7F0;
+        font-family: Arial, sans-serif;
+        color: #17110E;
+    }
+
+    .register-page form {
+        width: 400px;
+        max-width: 100%;
+        background: #FFFFFF;
+        padding: 40px;
+        border: 1px solid #E7D7B5;
+        border-radius: 12px;
+        box-shadow: 0 5px 25px rgba(23, 17, 14, 0.12);
+    }
+
+    .register-page h2 {
+        text-align: center;
+        color: #3A2922;
+        margin-bottom: 25px;
+        font-size: 26px;
+    }
+
+    .register-page label {
+        display: block;
+        margin-bottom: 8px;
+        color: #3A2922;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .register-page input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 18px;
+        background: #FFFFFF;
+        color: #17110E;
+        border: 1px solid #E7D7B5;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s ease;
+    }
+
+    .register-page input:focus {
+        border-color: #B08D57;
+        box-shadow: 0 0 5px rgba(176, 141, 87, 0.3);
+    }
+
+    .register-page .messages {
+        list-style: none;
+        margin-bottom: 15px;
+        padding: 0;
+    }
+
+    .register-page .messages li {
+        background: #F5E8D5;
+        color: #3A2922;
+        padding: 10px;
+        border: 1px solid #E7D7B5;
+        border-radius: 6px;
+        font-size: 13px;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .register-page .messages .success {
+        color: #28613A;
+    }
+
+    .register-page .messages .error {
+        color: #9B2424;
+    }
+
+    .register-page button {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #3A2922;
+        border-radius: 6px;
+        background: #3A2922;
+        color: #FFFFFF;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .register-page button:hover {
+        background: #17110E;
+        border-color: #B08D57;
+    }
+
+    .register-page .login-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #776B62;
+    }
+
+    .register-page .login-link a {
+        color: #3A2922;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .register-page .login-link a:hover {
+        color: #B08D57;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+        .register-page form {
+            padding: 25px 20px;
+        }
+    }
+</style>
+
+<div class="register-page">
+    <form method="POST">
         {% csrf_token %}
-        <label>username</label>
-        <input type="text" name="username">
-        <br>
-        <label>Email</label>
-        <input type="email" name="email">
-        <br>
-        <label>Passsword</label>
-        <input type="password" name="password">
-        <br>
-        <label>Confirm password</label>
-        <input type="password" name="confirm_password">
-        
+
+        <h2>Create Account</h2>
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            required
+        >
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <label for="confirm_password">Confirm Password</label>
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Confirm your password"
+            required
+        >
+
         {% if messages %}
-       <ul class="messages">
-       {% for message in messages %}
-       <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
-       {% endfor %}
-       </ul>
-       {% endif %}
-        <button type="submit">register</button>
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
 
+        <button type="submit">Register</button>
 
+        <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
     </form>
-</body>
-</html>
+</div>
+
+{% endblock %}

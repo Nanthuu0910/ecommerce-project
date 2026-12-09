@@ -13,6 +13,7 @@ urlpatterns = [
     path('become_seller/',become_seller,name='become_seller'),
     path('seller/',seller_dashboard,name='seller_dashboard'),
     path('products/',products,name='products'),
+    path('search/', search, name='search'),
     path('admin_dashboard/',admin_dashboard,name='admin_dashboard'),
     path('admin_accept/<int:id>/',admin_accept,name='admin_accept'),
     # path('admin_reject/<int:id>/',admin_reject,name='admin'),
