@@ -36,18 +36,16 @@
             <a href="{% url 'category' 'accessories' %}">ACCESSORIES</a>
         </div>
 
-        
+
         <div class="search-box">
-            <span>⌕</span>
+    <span>⌕</span>
 
-            <form method="post" action="{% url 'search' %}" method="GET" class="search-form">
-    {% csrf_token %}
-
-    <input type="text" name="search" placeholder="Search products...">
-
-    <button type="submit">Search</button>
-</form>
-        </div>
+    <form action="{% url 'search' %}" method="GET" class="search-form">
+        {% csrf_token %}
+        <input type="text" name="search" placeholder="Search products...">
+        <button type="submit">Search</button>
+    </form>
+</div>
 
         
         <div class="right-nav">
