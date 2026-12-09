@@ -1,6 +1,7 @@
 <div class="search-box">
     <span>⌕</span>
     <form action="{% url 'search' %}" method="GET">
+        {% csrf_token %}
         <input
             type="text"
             name="search"

@@ -26,7 +26,9 @@ SECRET_KEY = 'django-insecure-k#zy+b7ts1)ex-e8$9j0utv0cwg=fsy@y9)0k+sa1$6+tz9_v_
 DEBUG = True
 
 ALLOWED_HOSTS = ["ecommerce-project-1-zeor.onrender.com","127.0.0.1","localhost"]
-
+CSRF_TRUSTED_ORIGINS = [
+    'https://ecommerce-project-1-zeor.onrender.com',
+]
 
 # Application definition
 
