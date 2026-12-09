@@ -55,13 +55,21 @@
                 {% if user.role == 'seller' %}
                     <a href="{% url 'seller_dashboard' %}">
                         <div class="icon">♙</div>
-                        <span>Seller Dashboard</span>
+                        <span>Seller Page</span>
                     </a>
+                     <a href="{% url 'orderdetails_seller' %}">
+        <div class="icon">📦</div>
+        <span>Customer Order</span>
+    </a>
 
                 {% elif user.role == 'user' %}
                     <a href="{% url 'user_dashboard' %}">
                         <div class="icon">♙</div>
                         <span>User Dashboard</span>
+                    </a>
+                    <a href="{% url 'my_orders' %}">
+                   <div class="icon">📦</div>
+                   <span>My Orders</span>
                     </a>
 
                 {% elif user.role == 'admin' %}
@@ -95,6 +103,7 @@
                 <div class="icon">🛒</div>
                 <span>Bag</span>
             </a>
+           
 
         </div>
 

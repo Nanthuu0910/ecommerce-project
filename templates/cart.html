@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}
@@ -8,66 +7,60 @@ Cart
 {% block content %}
 
 <style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
+.cart-page {
+    width: 100%;
+    min-height: 80vh;
+    padding: 30px 20px 60px;
     background-color: #FBF7F0;
     color: #17110E;
 }
 
-h2 {
+.cart-page h2 {
     text-align: center;
     color: #5C4033;
     font-size: 30px;
-    margin: 35px 0;
+    margin: 10px 0 35px;
 }
 
-/* Cart container */
 .cart-container {
-   
-    max-width: 500px;
-    margin:  40px;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
     display: flex;
-    flex-direction: row;
-    gap: 30px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
-/* Individual cart card */
 .cart-card {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 28px;
+    padding: 22px;
     background-color: #FFFFFF;
-    padding: 25px;
     border: 1px solid #E7D7B5;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(92, 64, 51, 0.08);
-    transition: box-shadow 0.3s ease;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(92, 64, 51, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .cart-card:hover {
-    box-shadow: 0 6px 15px rgba(92, 64, 51, 0.15);
+    box-shadow: 0 6px 18px rgba(92, 64, 51, 0.14);
+    transform: translateY(-2px);
 }
 
-/* Product image */
 .cart-image {
     width: 170px;
-    height: 170px;
+    height: 175px;
     flex-shrink: 0;
     object-fit: contain;
-    border: 1px solid #E7D7B5;
-    border-radius: 8px;
     padding: 8px;
     background-color: #FBF7F0;
+    border: 1px solid #E7D7B5;
+    border-radius: 8px;
 }
 
-/* Product information */
 .cart-details {
     flex: 1;
     min-width: 0;
@@ -75,147 +68,174 @@ h2 {
 
 .cart-details h3 {
     font-size: 22px;
+    font-weight: 600;
     color: #5C4033;
-    margin-bottom: 15px;
+    margin: 0 0 14px;
     overflow-wrap: anywhere;
 }
 
 .cart-details p {
-    font-size: 16px;
-    margin-bottom: 12px;
+    font-size: 15px;
+    margin: 0 0 10px;
     color: #5C4033;
     line-height: 1.5;
 }
 
-.cart-total {
-    font-size: 19px !important;
+.cart-details .cart-total {
+    font-size: 18px;
     font-weight: bold;
-    color: #8B5E4A !important;
+    color: #8B5E4A;
+    margin-bottom: 16px;
 }
 
-/* Quantity and remove forms */
-.cart-details form {
-    display: inline-block;
-    margin: 5px 5px 0 0;
-    vertical-align: middle;
+.cart-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
 }
 
-.cart-details input[type="submit"] {
+.cart-actions form {
+    margin: 0;
+    padding: 0;
+}
+
+.cart-actions input[type="submit"] {
     width: 38px;
     height: 38px;
+    padding: 0;
     background-color: #E7D7B5;
     color: #5C4033;
     border: 1px solid #D6C3A5;
     border-radius: 5px;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
-.cart-details input[type="submit"]:hover {
+.cart-actions input[type="submit"]:hover {
     background-color: #5C4033;
     color: #FFFFFF;
 }
 
-.cart-details button {
-    padding: 10px 16px;
-    background-color: #efe9e9;
+.cart-actions button {
+    min-height: 38px;
+    padding: 9px 15px;
+    background-color: #FFFFFF;
     color: #8B5E4A;
     border: 1px solid #8B5E4A;
     border-radius: 5px;
+    font-size: 13px;
     cursor: pointer;
-    font-size: 14px;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
-.cart-details button:hover {
+.cart-actions button:hover {
     background-color: #8B5E4A;
     color: #FFFFFF;
 }
 
-/* Buy Now button */
+.checkout-form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
 .buy {
-    display: block;
-    width: 220px;
-    margin: 15px auto 0;
-    padding: 14px 25px;
-    cursor: pointer;
+    min-width: 220px;
+    padding: 14px 30px;
     background-color: #5C4033;
     color: #FFFFFF;
-    border: none;
+    border: 1px solid #5C4033;
     border-radius: 6px;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
-    transition: 0.3s;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
 .buy:hover {
     background-color: #8B5E4A;
+    border-color: #8B5E4A;
+    color: #FFFFFF;
     transform: translateY(-2px);
 }
 
-/* Empty cart */
 .empty-cart {
+    width: 100%;
+    padding: 55px 20px;
     text-align: center;
-    padding: 60px 20px;
     background-color: #FFFFFF;
     border: 1px solid #E7D7B5;
     border-radius: 10px;
 }
 
 .empty-cart p {
-    font-size: 20px;
     color: #8B5E4A;
+    font-size: 19px;
+    margin: 0;
 }
 
-/* Tablet */
 @media (max-width: 768px) {
-    h2 {
-        font-size: 28px;
-        margin: 25px 0;
+    .cart-page {
+        padding: 25px 16px 45px;
+    }
+
+    .cart-page h2 {
+        font-size: 27px;
+        margin-bottom: 25px;
     }
 
     .cart-container {
-        width: 94%;
+        max-width: 600px;
+        gap: 16px;
     }
 
     .cart-card {
-        gap: 20px;
-        padding: 18px;
+        gap: 18px;
+        padding: 17px;
     }
 
     .cart-image {
         width: 135px;
-        height: 145px;
+        height: 150px;
     }
 
     .cart-details h3 {
         font-size: 19px;
     }
-}
 
-/* Mobile */
-@media (max-width: 500px) {
-    h2 {
-        font-size: 25px;
-        margin: 25px 0;
+    .cart-details p {
+        font-size: 14px;
     }
 
-    .cart-container {
-        width: 94%;
-        gap: 15px;
+    .cart-details .cart-total {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 500px) {
+    .cart-page {
+        padding: 20px 12px 35px;
+    }
+
+    .cart-page h2 {
+        font-size: 25px;
+        margin: 10px 0 22px;
     }
 
     .cart-card {
+        align-items: flex-start;
         gap: 12px;
         padding: 12px;
-        align-items: flex-start;
     }
 
     .cart-image {
-        width: 95px;
-        height: 115px;
+        width: 100px;
+        height: 120px;
     }
 
     .cart-details h3 {
@@ -225,30 +245,35 @@ h2 {
 
     .cart-details p {
         font-size: 13px;
-        margin-bottom: 8px;
+        margin-bottom: 7px;
     }
 
-    .cart-total {
-        font-size: 15px !important;
+    .cart-details .cart-total {
+        font-size: 15px;
+        margin-bottom: 10px;
     }
 
-    .cart-details input[type="submit"] {
-        width: 32px;
+    .cart-actions {
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .cart-actions input[type="submit"] {
+        width: 31px;
         height: 32px;
         font-size: 18px;
     }
 
-    .cart-details button {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-
-    .cart-details form {
-        margin: 4px 3px 0 0;
+    .cart-actions button {
+        min-height: 32px;
+        padding: 6px 8px;
+        font-size: 11px;
     }
 
     .buy {
-        width: 80%;
+        width: 100%;
+        min-width: 0;
+        padding: 13px 20px;
         font-size: 16px;
     }
 
@@ -257,10 +282,9 @@ h2 {
     }
 
     .empty-cart p {
-        font-size: 17px;
+        font-size: 16px;
     }
 }
-
 </style>
 
 <div class="cart-page">
@@ -293,24 +317,21 @@ h2 {
 
                 <div class="cart-actions">
 
-                    <form method="post"
-                          action="{% url 'quantity_change' item.id %}">
+                    <form method="post" action="{% url 'quantity_change' item.id %}">
                         {% csrf_token %}
                         <input type="hidden" name="option" value="increase">
                         <input type="submit" value="+">
                     </form>
 
-                    <form method="post"
-                          action="{% url 'quantity_change' item.id %}">
+                    <form method="post" action="{% url 'quantity_change' item.id %}">
                         {% csrf_token %}
                         <input type="hidden" name="option" value="decrease">
                         <input type="submit" value="-">
                     </form>
 
-                    <form method="post"
-                          action="{% url 'remove_cart' item.id %}">
+                    <form method="post" action="{% url 'remove_cart' item.id %}">
                         {% csrf_token %}
-                        <button type="submit">Remove cart</button>
+                        <button type="submit">Remove Cart</button>
                     </form>
 
                 </div>
@@ -328,7 +349,7 @@ h2 {
         {% endfor %}
 
         {% if items %}
-        <form method="post" action="{% url 'order' %}">
+        <form method="post" action="{% url 'order' %}" class="checkout-form">
             {% csrf_token %}
             <button type="submit" class="buy">Buy Now</button>
         </form>

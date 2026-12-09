@@ -31,7 +31,9 @@ urlpatterns = [
     path('remove_cart/<int:id>',remove_cart,name='remove_cart'),
     path('quantity_change/<int:id>',quantity_change,name='quantity_change'),
     path('order/',buy,name='order'),
+    path('my-orders/', my_orders, name='my_orders'),
     path('orderdetails_seller/',orderdetails_seller,name='orderdetails_seller'),
+    path('approve-order/<int:id>/',approve_order, name='approve_order'),
     
     
     

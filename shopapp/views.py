@@ -441,12 +441,36 @@ def buy(request):
     order=Order.objects.filter(user=request.user)
     return render(request,'order.html',{'order':order}) 
 
+
+@login_required
+def approve_order(request, id):
+    if request.user.role != 'seller':
+        return redirect('login')
+
+    order = Order.objects.get(
+        id=id,
+        cart__product__seller=request.user
+    )
+
+    if request.method == 'POST' and order.status == 'pending':
+        order.status = 'confirmed'
+        order.save()
+
+    return redirect('orderdetails_seller')
 @login_required 
 def orderdetails_seller(request):
     if request.user.role!='seller':
         return redirect('login')
     order=Order.objects.filter(cart__product__seller=request.user)
     return render(request,'order_details.html',{'order':order})
+@login_required
+def my_orders(request):
+    if request.user.role != 'user':
+        return redirect('login')
+
+    order = Order.objects.filter(user=request.user).order_by('-id')
+    return render(request, 'my_orders.html', {'order': order})
+
 @login_required
 def allwishlist(request):
     wishlist=Wishlist.objects.filter(user=request.user)

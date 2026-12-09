@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<style>
+.my-orders-page {
+    min-height: 80vh;
+    padding: 40px 20px 60px;
+    background: #FBF7F0;
+    color: #17110E;
+}
+
+.my-orders-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.my-orders-header h1 {
+    color: #5C4033;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.my-orders-header p {
+    color: #8B5E4A;
+    font-size: 15px;
+}
+
+.my-orders-container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.my-order-card {
+    background: #FFFFFF;
+    border: 1px solid #E7D7B5;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 14px rgba(92, 64, 51, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.my-order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(92, 64, 51, 0.14);
+}
+
+.my-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #E7D7B5;
+}
+
+.my-order-header h3 {
+    color: #5C4033;
+    font-size: 21px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.my-order-status {
+    padding: 7px 14px;
+    background: #F5EBDD;
+    color: #8B5E4A;
+    border: 1px solid #E7D7B5;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.my-order-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.my-order-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    background: #FBF7F0;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.my-order-label {
+    color: #8B5E4A;
+    font-size: 13px;
+}
+
+.my-order-value {
+    color: #5C4033;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.my-order-value.total {
+    color: #8B5E4A;
+    font-size: 19px;
+}
+
+.empty-my-orders {
+    text-align: center;
+    padding: 55px 20px;
+    background: #FFFFFF;
+    border: 1px solid #E7D7B5;
+    border-radius: 12px;
+}
+
+.empty-my-orders h3 {
+    color: #5C4033;
+    margin-bottom: 12px;
+}
+
+.empty-my-orders p {
+    color: #8B5E4A;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.shop-now {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #5C4033;
+    color: #FFFFFF;
+    border: 1px solid #5C4033;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.shop-now:hover {
+    background: #8B5E4A;
+    border-color: #8B5E4A;
+    color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    .my-orders-page {
+        padding: 25px 12px 40px;
+    }
+
+    .my-orders-header h1 {
+        font-size: 26px;
+    }
+
+    .my-order-card {
+        padding: 16px;
+    }
+
+    .my-order-header h3 {
+        font-size: 18px;
+    }
+
+    .my-order-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .my-order-detail {
+        padding: 12px;
+    }
+}
+</style>
+
+<div class="my-orders-page">
+
+    <div class="my-orders-header">
+        <h1>My Orders</h1>
+        <p>View and track your purchases</p>
+    </div>
+
+    <div class="my-orders-container">
+
+        {% for o in order %}
+
+        <div class="my-order-card">
+
+            <div class="my-order-header">
+                <h3>Order #{{ o.id }}</h3>
+                <span class="my-order-status">{{ o.status }}</span>
+            </div>
+
+            <div class="my-order-details">
+
+                <div class="my-order-detail">
+                    <span class="my-order-label">Order ID</span>
+                    <span class="my-order-value">
+                        {{ o.cart.order_id|default:"N/A" }}
+                    </span>
+                </div>
+
+                <div class="my-order-detail">
+                    <span class="my-order-label">Product</span>
+                    <span class="my-order-value">
+                        {{ o.cart.product.name }}
+                    </span>
+                </div>
+
+                <div class="my-order-detail">
+                    <span class="my-order-label">Quantity</span>
+                    <span class="my-order-value">
+                        {{ o.cart.quantity|default:"N/A" }}
+                    </span>
+                </div>
+
+                <div class="my-order-detail">
+                    <span class="my-order-label">Total Amount</span>
+                    <span class="my-order-value total">
+                        ₹{{ o.cart.total|default:"0.00" }}
+                    </span>
+                </div>
+
+                <div class="my-order-detail">
+                    <span class="my-order-label">Payment</span>
+                    <span class="my-order-value">
+                        {{ o.payment|default:"Pending" }}
+                    </span>
+                </div>
+
+                <div class="my-order-detail">
+                    <span class="my-order-label">Order Date</span>
+                    <span class="my-order-value">
+                        {{ o.time|date:"d M Y, h:i A" }}
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-my-orders">
+            <h3>No Orders Yet</h3>
+            <p>You haven't placed any orders. Explore our collection and find something you love.</p>
+            <a href="{% url 'home' %}" class="shop-now">Continue Shopping</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,20 +1,323 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-   <h1>Customer Orders</h1>
-   {% for o in order %}
-<p>{{o.cart.order_id}}</p>
-<p>{{o.cart.quantity}}</p>
-<p>{{o.user}}</p>
-<p>{{o.cart.total}}</p>
-<p>{{o.id}}</p>
-{% empty %}
-<p>No order</p>
-   {% endfor %} 
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Customer Orders{% endblock %}
+
+{% block content %}
+
+<style>
+.orders-page {
+    min-height: 80vh;
+    padding: 40px 20px 60px;
+    background: #FBF7F0;
+    color: #17110E;
+}
+
+.orders-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.orders-header h1 {
+    color: #5C4033;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.orders-header p {
+    color: #8B5E4A;
+    font-size: 15px;
+}
+
+.orders-container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.order-card {
+    background: #FFFFFF;
+    border: 1px solid #E7D7B5;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 14px rgba(92, 64, 51, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(92, 64, 51, 0.14);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #E7D7B5;
+}
+
+.order-card-header h3 {
+    color: #5C4033;
+    font-size: 21px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.order-badge {
+    background: #F5EBDD;
+    color: #8B5E4A;
+    border: 1px solid #E7D7B5;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.order-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.order-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    background: #FBF7F0;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.detail-label {
+    color: #8B5E4A;
+    font-size: 13px;
+}
+
+.detail-value {
+    color: #5C4033;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.detail-value.amount {
+    color: #8B5E4A;
+    font-size: 19px;
+}
+
+.order-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #E7D7B5;
+}
+
+.approve-btn {
+    padding: 11px 24px;
+    background: #5C4033;
+    color: #FFFFFF;
+    border: 1px solid #5C4033;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.approve-btn:hover {
+    background: #8B5E4A;
+    border-color: #8B5E4A;
+}
+
+.confirmed-text {
+    color: #38744A;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cancelled-text {
+    color: #B42318;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.empty-orders {
+    background: #FFFFFF;
+    border: 1px solid #E7D7B5;
+    border-radius: 12px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.empty-orders h3 {
+    color: #5C4033;
+    margin-bottom: 10px;
+}
+
+.empty-orders p {
+    color: #8B5E4A;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .orders-page {
+        padding: 25px 12px 40px;
+    }
+
+    .orders-header h1 {
+        font-size: 26px;
+    }
+
+    .order-card {
+        padding: 17px;
+    }
+
+    .order-card-header h3 {
+        font-size: 18px;
+    }
+
+    .order-info {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .order-detail {
+        padding: 12px;
+    }
+
+    .order-actions {
+        justify-content: stretch;
+    }
+
+    .approve-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="orders-page">
+
+    <div class="orders-header">
+        <h1>Customer Orders</h1>
+        <p>Manage and view your customer orders</p>
+    </div>
+
+    <div class="orders-container">
+
+        {% for o in order %}
+
+        <div class="order-card">
+
+            <div class="order-card-header">
+                <h3>Order #{{ o.id }}</h3>
+                <span class="order-badge">{{ o.get_status_display }}</span>
+            </div>
+
+            <div class="order-info">
+
+                <div class="order-detail">
+                    <span class="detail-label">Order ID</span>
+                    <span class="detail-value">
+                        {{ o.cart.order_id|default:"N/A" }}
+                    </span>
+                </div>
+
+                <div class="order-detail">
+                    <span class="detail-label">Customer</span>
+                    <span class="detail-value">{{ o.user }}</span>
+                </div>
+
+                <div class="order-detail">
+                    <span class="detail-label">Product</span>
+                    <span class="detail-value">
+                        {{ o.cart.product.name|default:"N/A" }}
+                    </span>
+                </div>
+
+                <div class="order-detail">
+                    <span class="detail-label">Quantity</span>
+                    <span class="detail-value">
+                        {{ o.cart.quantity|default:"N/A" }}
+                    </span>
+                </div>
+
+                <div class="order-detail">
+                    <span class="detail-label">Total Amount</span>
+                    <span class="detail-value amount">
+                        ₹{{ o.cart.total|default:"0.00" }}
+                    </span>
+                </div>
+
+                <div class="order-detail">
+                    <span class="detail-label">Payment</span>
+                    <span class="detail-value">
+                        {{ o.get_payment_display|default:"Unpaid" }}
+                    </span>
+                </div>
+
+                <div class="order-detail">
+                    <span class="detail-label">Order Date</span>
+                    <span class="detail-value">
+                        {{ o.time|date:"d M Y, h:i A" }}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="order-actions">
+
+                {% if o.status == 'pending' %}
+
+                    <form method="POST" action="{% url 'approve_order' o.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="approve-btn">
+                            Approve Order
+                        </button>
+                    </form>
+
+                {% elif o.status == 'confirmed' %}
+
+                    <span class="confirmed-text">Order Confirmed</span>
+
+                {% elif o.status == 'cancelled' %}
+
+                    <span class="cancelled-text">Order Cancelled</span>
+
+                {% else %}
+
+                    <span class="confirmed-text">
+                        {{ o.get_status_display }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-orders">
+            <h3>No Orders Yet</h3>
+            <p>Customer orders will appear here when they are placed.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
