@@ -20,14 +20,11 @@
 
     <div class="navbar">
 
-        <!-- Logo -->
         <div class="logo">
             <a href="{% url 'home' %}">
                 <span>ANNA Atelier</span>
             </a>
         </div>
-
-        <!-- Categories -->
         <div class="nav-link">
             <a href="{% url 'category' 'men' %}">MEN</a>
             <a href="{% url 'category' 'women' %}">WOMEN</a>
@@ -37,14 +34,16 @@
         </div>
 
 
-        <div class="search-box">
+    <div class="search-box">
     <span>⌕</span>
 
-    <form action="{% url 'search' %}" method="GET" class="search-form">
-        {% csrf_token %}
-        <input type="text" name="search" placeholder="Search products...">
-        <button type="submit">Search</button>
-    </form>
+    <form method="post" action="{% url 'search' %}" method="GET" class="search-form">
+    {% csrf_token %}
+
+    <input type="text" name="search" placeholder="Search products...">
+
+    <button type="submit">Search</button>
+</form>
 </div>
 
         

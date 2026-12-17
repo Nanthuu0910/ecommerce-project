@@ -72,7 +72,13 @@
 </style>
 </head>
 <body>
+
+
+    <body>
+
     <div class="navbar">
+
+       
         <div class="logo">
             <a href="{% url 'home' %}">
                 <span>ANNA Atelier</span>
@@ -80,26 +86,15 @@
         </div>
 
         <div class="nav-link">
-            <a href="{% url 'category' 'men' %}">
-                MEN
-            </a>
-            <a href="{% url 'category' 'women' %}">
-                WOMEN
-            </a>
-            <a href="{% url 'category' 'kids' %}">
-                KIDS
-            </a>
-           
-            <a href="{% url 'category' 'beauty' %}">
-                BEAUTY
-            </a>
-            <a href="{% url 'category' 'accessories' %}">
-                ACCESSORIES
-            </a>
-
+            <a href="{% url 'category' 'men' %}">MEN</a>
+            <a href="{% url 'category' 'women' %}">WOMEN</a>
+            <a href="{% url 'category' 'kids' %}">KIDS</a>
+            <a href="{% url 'category' 'beauty' %}">BEAUTY</a>
+            <a href="{% url 'category' 'accessories' %}">ACCESSORIES</a>
         </div>
-          
-<div class="search-box">
+
+
+  <div class="search-box">
     <span>⌕</span>
 
     <form method="post" action="{% url 'search' %}" method="GET" class="search-form">
@@ -111,32 +106,70 @@
 </form>
 </div>
 
+        
         <div class="right-nav">
+
             {% if user.is_authenticated %}
-            <a href="{% url 'logout' %}">
-                <div class="icon">♙</div>
-                <span>Logout</span>
-            </a>
+
+                {% if user.role == 'seller' %}
+                    <a href="{% url 'seller_dashboard' %}">
+                        <div class="icon">♙</div>
+                        <span>Seller Page </span>
+                    </a>
+                     <a href="{% url 'orderdetails_seller' %}">
+        <div class="icon">📦</div>
+        <span>Customer order</span>
+    </a>
+
+                {% elif user.role == 'user' %}
+                    <a href="{% url 'user_dashboard' %}">
+                        <div class="icon">♙</div>
+                        <span>User Dashboard</span>
+                    </a>
+                    <a href="{% url 'my_orders' %}">
+                   <div class="icon">📦</div>
+                   <span>My Orders</span>
+                    </a>
+
+                {% elif user.role == 'admin' %}
+                    <a href="{% url 'admin_dashboard' %}">
+                        <div class="icon">♙</div>
+                        <span>Admin Dashboard</span>
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'logout' %}">
+                    <div class="icon">♙</div>
+                    <span>Logout</span>
+                </a>
+
             {% else %}
-            <a href="{% url 'login' %}">
-               <div class="icon">♙</div>
-                <span>Login</span>
-            </a>
+
+                <a href="{% url 'login' %}">
+                    <div class="icon">♙</div>
+                    <span>Login</span>
+                </a>
+
             {% endif %}
 
             <a href="{% url 'allwishlist' %}">
                 <div class="icon">♡</div>
                 <div>Wishlist</div>
             </a>
+
+
             <a href="{% url 'cart' %}">
-                <div class="icon">
-                    🛒
-                </div>
-                Cart
+                <div class="icon">🛒</div>
+                <span>Bag</span>
             </a>
+           
+
         </div>
 
     </div>
+
+
+
 
     <div class="image-container">
 
