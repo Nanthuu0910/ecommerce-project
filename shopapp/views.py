@@ -15,49 +15,24 @@ def home(request):
 
     return render(request, 'home.html', {'page_object': page_object})
 
-def search(request):
-    query = request.GET.get('search', '')
-    products = Product.objects.filter(name__icontains=query)
-    return render(request, 'products.html', {'products': products})
-
 # def search(request):
-#     query = request.GET.get('search', '').strip().lower()
+#     query = request.GET.get('search', '')
+#     products = Product.objects.filter(name__icontains=query)
+#     return render(request, 'products.html', {'products': products})
 
-#     product_list = Product.objects.all()
-#     matched_products = []
 
-#     if query:
-#         for product in product_list:
-#             name = product.name.lower()
+def search(request):
+    query = request.GET.get('search', '').strip()
 
-#             # Exact or partial match
-#             if query in name:
-#                 matched_products.append(product)
-#                 continue
+    product_list = Product.objects.filter(name__icontains=query)
 
-#             # Match spelling mistakes
-#             words = name.split()
+    paginator = Paginator(product_list, 8)
+    page_object = paginator.get_page(request.GET.get('page'))
 
-#             for word in words:
-#                 similarity = SequenceMatcher(
-#                     None, query, word
-#                 ).ratio()
+    return render(request, 'products.html', {
+        'page_object': page_object,
+    })
 
-#                 if similarity >= 0.65:
-#                     matched_products.append(product)
-#                     break
-
-#     paginator = Paginator(matched_products, 12)
-#     page_object = paginator.get_page(request.GET.get('page'))
-
-#     return render(request, 'products.html', {
-#         'page_object': page_object,
-#         'search_query': query,
-#     })
-
-# def home(request):
-#     product=Product.objects.order_by('?')[:9]
-#     return render(request,'home.html',{'product':product})
 
 def register(request):
     if request.method == 'POST':
@@ -365,15 +340,15 @@ def category(request,category):
    
     return render(request, "category.html", {"category": category_obj,"products": products,"subcategories": subcategories})
 
-def search(request):
-    if request.method=='POST':
-        search=request.POST.get('search')
-        product_list=Product.objects.filter(name__icontains=search)
-        paginator=Paginator(product_list,5)
-        pageno=request.GET.get('page')
-        page_object=paginator.get_page(pageno)
-        return render(request,'products.html',{'page_object':page_object})
-    return redirect('products')
+# def search(request):
+#     if request.method=='POST':
+#         search=request.POST.get('search')
+#         product_list=Product.objects.filter(name__icontains=search)
+#         paginator=Paginator(product_list,5)
+#         pageno=request.GET.get('page')
+#         page_object=paginator.get_page(pageno)
+#         return render(request,'products.html',{'page_object':page_object})
+#     return redirect('products')
 
 @login_required
 def wishlist(request,id):

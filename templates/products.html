@@ -289,13 +289,14 @@ Products
 }
 </style>
 
-<form method="post" action="{% url 'search' %}" method="GET" class="search-form">
-    {% csrf_token %}
 
-    <input type="text" name="search" placeholder="Search products...">
-
+<!-- <form action="{% url 'search' %}" method="GET" class="search-form">
+    <input type="text" name="search"
+           placeholder="Search products..."
+           value="{{ request.GET.search|default:'' }}">
     <button type="submit">Search</button>
-</form>
+</form> -->
+
 
 <div class="products-page">
 
